@@ -1,0 +1,26 @@
+Style
+ · CSS
+body { font-family: system-ui, sans-serif; margin: 2rem; color: #222; }
+h1 { margin-top: 0; }
+ 
+button, .btn {
+    background: #1f6feb; color: #fff; border: 0;
+    padding: .55rem 1rem; border-radius: 6px;
+    cursor: pointer; font-size: .95rem;
+}
+.danger { background: #c0392b; }
+ 
+table { border-collapse: collapse; width: 100%; margin-top: 1rem; }
+th, td { border: 1px solid #ddd; padding: .5rem; text-align: left; }
+th { background: #f3f4f6; }
+ 
+dialog { width: min(900px, 95vw); border: 0; border-radius: 10px; padding: 1.5rem; }
+fieldset { margin-bottom: 1rem; border: 1px solid #ccc; border-radius: 8px; }
+legend { font-weight: 600; }
+ 
+.grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: .7rem; }
+label { display: flex; flex-direction: column; font-size: .85rem; gap: .2rem; }
+input, select { padding: .4rem; border: 1px solid #bbb; border-radius: 5px; }
+ 
+.titre-2 { margin-top: 2.5rem; }
+ 
