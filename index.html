@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="fr">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Gestion des satellites</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+ 
+<!-- ========== SATELLITES ========== -->
+<h1>Liste des satellites</h1>
+<button onclick="document.getElementById('dlg').showModal()">+ Ajouter un satellite</button>
+ 
+<table>
+    <tr>
+        <th>Nom</th><th>Orbite</th><th>Uplink (GHz)</th>
+        <th>Downlink (GHz)</th><th>EIRP (dBW)</th><th></th>
+    </tr>
+    {% for s in sats %}
+    <tr>
+        <td>{{ s.name }}</td>
+        <td>{{ s.d.get('orbit_type', '') }}</td>
+        <td>{{ s.d.get('uplink_freq', '') }}</td>
+        <td>{{ s.d.get('downlink_freq', '') }}</td>
+        <td>{{ s.d.get('eirp', '') }}</td>
+        <td>
+            <form method="post" action="{{ url_for('delete_satellite', sid=s.id) }}"
+                  onsubmit="return confirm('Supprimer ce satellite ?')">
+                <button class="danger">Supprimer</button>
+            </form>
+        </td>
+    </tr>
+    {% else %}
+    <tr><td colspan="6">Aucun satellite pour le moment.</td></tr>
+    {% endfor %}
+</table>
+ 
+<!-- ========== STATIONS SOL ========== -->
+<h1 class="titre-2">Liste des stations sol</h1>
+<button onclick="document.getElementById('dlg_gs').showModal()">+ Ajouter une ground station</button>
+ 
+<table>
+    <tr>
+        <th>Nom</th><th>Lat</th><th>Lon</th><th>Bandes</th>
+        <th>Gain TX (dBi)</th><th>Gain RX (dBi)</th><th></th>
+    </tr>
+    {% for g_ in stations %}
+    <tr>
+        <td>{{ g_.name }}</td>
+        <td>{{ g_.d.get('latitude', '') }}</td>
+        <td>{{ g_.d.get('longitude', '') }}</td>
+        <td>{{ g_.d.get('bands', '') }}</td>
+        <td>{{ g_.d.get('gain_tx', '') }}</td>
+        <td>{{ g_.d.get('gain_rx', '') }}</td>
+        <td>
+            <form method="post" action="{{ url_for('delete_station', gid=g_.id) }}"
+                  onsubmit="return confirm('Supprimer cette station ?')">
+                <button class="danger">Supprimer</button>
+            </form>
+        </td>
+    </tr>
+    {% else %}
+    <tr><td colspan="7">Aucune station sol pour le moment.</td></tr>
+    {% endfor %}
+</table>
+ 
+<!-- ========== FORMULAIRE : NOUVELLE STATION ========== -->
+<dialog id="dlg_gs">
+    <h2>Nouvelle station sol</h2>
+    <form method="post" action="{{ url_for('add_station') }}">
+        {% for title, fields in gs_sections.items() %}
+        <fieldset>
+            <legend>{{ title }}</legend>
+            <div class="grid">
+                {% for key, label, typ, opts in fields %}
+                <label>{{ label }}
+                    {% if typ == 'select' %}
+                    <select name="{{ key }}">
+                        {% for o in opts %}<option>{{ o }}</option>{% endfor %}
+                    </select>
+                    {% else %}
+                    <input name="{{ key }}" type="{{ typ }}"
+                           {% if typ == 'number' %}step="any"{% endif %}
+                           {% if key == 'name' %}required{% endif %}>
+                    {% endif %}
+                </label>
+                {% endfor %}
+            </div>
+        </fieldset>
+        {% endfor %}
+        <button type="submit">Enregistrer</button>
+        <button type="button" class="danger"
+                onclick="document.getElementById('dlg_gs').close()">Annuler</button>
+    </form>
+</dialog>
+ 
+<!-- ========== FORMULAIRE : NOUVEAU SATELLITE ========== -->
+<dialog id="dlg">
+    <h2>Nouveau satellite</h2>
+    <form method="post" action="{{ url_for('add_satellite') }}">
+        {% for title, fields in sections.items() %}
+        <fieldset>
+            <legend>{{ title }}</legend>
+            <div class="grid">
+                {% for key, label, typ, opts in fields %}
+                <label>{{ label }}
+                    {% if typ == 'select' %}
+                    <select name="{{ key }}">
+                        {% for o in opts %}<option>{{ o }}</option>{% endfor %}
+                    </select>
+                    {% else %}
+                    <input name="{{ key }}" type="{{ typ }}"
+                           {% if typ == 'number' %}step="any"{% endif %}
+                           {% if key == 'name' %}required{% endif %}>
+                    {% endif %}
+                </label>
+                {% endfor %}
+            </div>
+        </fieldset>
+        {% endfor %}
+        <button type="submit">Enregistrer</button>
+        <button type="button" class="danger"
+                onclick="document.getElementById('dlg').close()">Annuler</button>
+    </form>
+</dialog>
+ 
+</body>
+</html>
+ 
